@@ -7,6 +7,7 @@ index.html                  Home: headline, why in-house is hard, video, decisio
 capabilities.html           Decisions we can help you make: Competitors, Customers, Distribution and supply, and how each project runs
 try-it-yourself.html        Try it out: four decisions, each followed through six steps (set up, collect, analyse, synthesise, decide and write, act)
 how-it-works.html           Operating model (who does what), five stages and ownership FAQs
+price-check/index.html      Price check: a free calculator (should you match a rival's price cut?). Unlisted: not in the menu, linked from Substack posts. URL: /price-check
 privacy.html                Privacy notice, linked from every footer and from the forms
 pricing.html                Pricing in US dollars: diagnostic, pilot, three monthly programmes (Essential, Standard, Embedded), and the email-gated sample pack
 our-approach.html           Three ways to get this done, why in-house is hard, experience, who it is for
@@ -21,6 +22,7 @@ assets/how.js               How it works stage selector
 assets/pricing.js           The programme selector on phones, and the sample-pack email gate
 assets/site.js              The enquiry form
 assets/capture.js           "Email me the memo" on the try it out page
+assets/price-check.js       The price-check calculator and its optional "Send my numbers" button
 assets/trial.js             The guided workflow: four decisions, six steps each
 assets/models.js            The calculation engines for a rival's price move and for spend across channels (seeded Monte Carlo, 5,000 draws)
 assets/defaults.js          Example inputs for telecom, B2B software, travel and streaming: customer segments, channels, website features, example customer file profiles

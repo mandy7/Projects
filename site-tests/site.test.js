@@ -90,6 +90,18 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
     await p.context().close(); }
   { const p = await open('capabilities.html', 390, 800); const f = await p.$eval('#acar', e => getComputedStyle(e).display + ' ' + getComputedStyle(e).overflowX); ok(f === 'flex auto' || f === 'flex scroll', 'capabilities phone: swipeable carousel (' + f + ')'); await p.context().close(); }
 
+  // 7c. price check (the calculator linked from Substack): unlisted, runs in the browser
+  { const p = await open('price-check/index.html'); let sent = 0; await p.route('https://docs.google.com/**', r => { sent++; r.fulfill({ status: 200, body: '' }); });
+    ok(/Look at acting on Small, monthly first/.test(await p.innerText('#pc-verdict')), 'price check: default verdict');
+    await p.fill('#pc-cut', '40'); ok(/Matching there never pays|never/.test(await p.innerText('#pc-verdict')), 'price check: a cut as big as the margin says never match');
+    await p.fill('#pc-cut', '10'); await p.selectOption('#pc-cur', '\u20B9'); ok(/₹9,550/.test(await p.innerText('#pc-tot')), 'price check: currency symbol changes');
+    ok(sent === 0, 'price check: nothing is sent until the button is pressed');
+    await p.fill('#pc-email', 'a@example.com'); await p.click('#pc-form button'); await p.waitForFunction(() => /Thank you/.test(document.getElementById('pc-msg').textContent), null, { timeout: 5000 }); ok(sent === 1, 'price check: sends the scenario once, on request');
+    const nav = fs.readFileSync(ROOT + 'index.html', 'utf8') + fs.readFileSync(ROOT + 'pricing.html', 'utf8'); ok(!/price-check/.test(nav), 'price check is not linked from the main pages');
+    ok(!/fonts\.googleapis/.test(fs.readFileSync(ROOT + 'price-check/index.html', 'utf8')), 'price check loads no outside fonts');
+    await p.context().close(); }
+  { const p = await open('price-check/index.html', 390, 800); ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390, 'price check: no horizontal overflow on a phone'); await p.context().close(); }
+
   // 8. our approach and contact
   { const p = await open('our-approach.html'); const T = await txt(p);
     const hs = await p.$$eval('main h2', a => a.map(x => x.textContent.trim()));

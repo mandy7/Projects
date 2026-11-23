@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should you match their price? | Second Analyst</title>
+<meta name="description" content="A rival has cut its price. Put in your clients in groups and see where matching costs more than holding. It runs in your browser. Nothing you type is sent unless you ask.">
+<meta name="theme-color" content="#172B3A">
+<meta property="og:title" content="Should you match their price? | Second Analyst">
+<meta property="og:description" content="A rival has cut its price. See where matching costs more than holding. It runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23172B3A'/%3E%3Ccircle cx='16' cy='17' r='5' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../index.html" aria-label="Second Analyst, home"><i></i><span data-brand="name">Second Analyst</span></a>
+  <nav class="nav" aria-label="Main"><a href="../capabilities.html">Capabilities</a><a href="../try-it-yourself.html">Try it out</a><a href="../how-it-works.html">How it works</a><a href="../pricing.html">Pricing</a><a href="../our-approach.html">Our approach</a><a class="btn am s" href="../contact.html">Book a diagnostic</a></nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Open menu"><i></i><i></i><i></i></button>
+</div></header>
+<div class="mpanel" id="mpanel" hidden><a class="l" href="../capabilities.html">Capabilities</a><a class="l" href="../try-it-yourself.html">Try it out</a><a class="l" href="../how-it-works.html">How it works</a><a class="l" href="../pricing.html">Pricing</a><a class="l" href="../our-approach.html">Our approach</a><a class="btn am" href="../contact.html">Book a diagnostic</a></div><div class="scrim" id="scrim" hidden></div>
+<main id="main">
+<div class="bg-b"><div class="w"><div class="ph1"><h1>Should you match their price?</h1>
+<p class="lede">A rival has cut its price. Put your clients in groups and see where matching costs more than holding. It is the sum from the Substack piece &ldquo;A price is not a price&rdquo;. It runs in your browser, and nothing you type is sent unless you press the button at the bottom.</p></div></div></div>
+<section class="sec bg-w pc"><div class="w">
+<h2 class="pch">Your numbers</h2>
+<div class="pcg">
+<label class="pcf" for="pc-cut">Rival&rsquo;s cut, as % of what each group pays<input id="pc-cut" class="inp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"></label>
+<label class="pcf" for="pc-cur">Currency symbol<select id="pc-cur" class="inp"><option>$</option><option>&#8377;</option><option>&pound;</option><option>&euro;</option></select></label>
+<label class="pcf pcs" for="pc-stress">Stress test: how wrong are your exposed shares?<input id="pc-stress" type="range" min="50" max="200" step="5" value="100"><span id="pc-stressout" class="pcn"></span></label>
+</div>
+<div id="pc-rows"></div>
+<button class="btn o" id="pc-add" type="button">Add a group</button>
+<div class="pctot" id="pc-tot"></div>
+</div></section>
+<section class="sec bg-b pc"><div class="w">
+<h2 class="pch">What it says</h2>
+<div class="pcread" aria-live="polite"><p class="pcbig" id="pc-verdict"></p><p id="pc-detail"></p></div>
+</div></section>
+<section class="sec bg-w pc"><div class="w">
+<div class="pctwo">
+<div class="acc2"><details data-do><summary><span>How to read the columns</span></summary><div class="bd"><ul class="pcl">
+<li><b>Margin</b> is what you keep from each client after the cost to serve, as a share of the price paid.</li>
+<li><b>Line</b> is the rival&rsquo;s cut divided by that margin. It is the share of the group you can afford to lose by holding.</li>
+<li><b>Exposed share</b> is your estimate of the clients who overlap with the rival and could move within about three months.</li>
+<li><b>At risk</b> is one month of contribution from the exposed clients, if all of them left.</li>
+<li><b>Cost to match</b> is the cut applied to every client in the group, for a month.</li></ul></div></details></div>
+<div class="acc2"><details data-do><summary><span>What it leaves out</span></summary><div class="bd"><ul class="pcl">
+<li>It assumes a client you lose would have paid the same as one you keep.</li>
+<li>Variable costs stay constant as volume changes.</li>
+<li>The cut is measured against your current price, for one period.</li>
+<li>It ignores lifetime value, spare capacity and how the rival responds.</li>
+<li>It does not say what other groups do when one group gets a better price.</li>
+<li>It does not judge how long the rival can afford its cut. That needs evidence outside this page.</li></ul>
+<p class="pcn" style="margin-top:8px">Use it as a first screen. A group marked Act is a prompt to look at selective matching, targeted offers, repositioning and retention before a broad cut.</p></div></details></div>
+</div></div></section>
+<section class="sec bg-b pc"><div class="w">
+<div class="pccta"><h2>Have a live decision?</h2>
+<p>Send me the scenario: your price and margin, the move your rival made, and what you know about the customers who could switch. I will read each one and say how I would run the numbers.</p>
+<form id="pc-form" novalidate><label class="sr" for="pc-email" style="position:absolute;left:-9999px">Your email</label><input id="pc-email" name="email" class="inp" type="email" autocomplete="email" placeholder="Your email" required>
+<div class="trap" aria-hidden="true" style="position:absolute;left:-9999px"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+<button class="btn am" type="submit">Send my numbers</button></form>
+<p class="pcn" id="pc-msg" role="status" aria-live="polite">This sends your email and the numbers above, and nothing else. We use them to reply. <a href="../privacy.html" style="text-decoration:underline">Privacy notice</a></p>
+<p class="pcn">Second Analyst offers managed competitive intelligence for small and mid-size firms. <a href="../index.html" style="text-decoration:underline">See the service</a>.</p></div>
+</div></section>
+</main>
+<a class="totop" href="#top">Back to top</a><footer class="foot"><div class="w"><p class="desc"><span data-brand="name">Second Analyst</span> is a managed intelligence service built around configured, AI-assisted workflows.</p><div class="row"><span><span data-brand="name">Second Analyst</span></span><nav aria-label="Footer"><a href="../capabilities.html">Capabilities</a><a href="../try-it-yourself.html">Try it out</a><a href="../how-it-works.html">How it works</a><a href="../pricing.html">Pricing</a><a href="../our-approach.html">Our approach</a><a href="../contact.html">Book a diagnostic</a><a href="../privacy.html">Privacy</a></nav></div></div></footer>
+<script src="../assets/brand.js"></script><script src="../assets/config.js"></script><script src="../assets/price-check.js"></script><script src="../assets/ui.js"></script><script src="../assets/nav.js"></script>
+</body>
+</html>
