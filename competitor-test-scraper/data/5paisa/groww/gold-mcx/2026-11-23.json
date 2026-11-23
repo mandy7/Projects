@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-23",
+  "url": "https://groww.in/commodities/mcx_gold",
+  "n_visits": 3,
+  "primary": {
+    "title": "Gold Price - Live MCX Gold Spot Price | Groww",
+    "meta_description": "Gold - Latest updates on live Gold spot price on MCX, performance, futures and underlyings on Groww.in",
+    "h1": [
+      "Gold"
+    ],
+    "h2": [
+      "Open Interest (OI)",
+      "Performance",
+      "More Gold Underlyings"
+    ],
+    "ctas": [
+      "Login/Sign up",
+      "Option Chain",
+      "Show More"
+    ],
+    "banners": [
+      "Stocks F&O Mutual Funds More Search Groww.... Ctrl+K Login/Sign up"
+    ],
+    "prices": [
+      "₹1,25,840.00",
+      "₹1,01,527.00",
+      "₹1,25,870.00",
+      "₹12,694.00",
+      "₹1,26,449.00",
+      "₹1,28,563.00",
+      "₹1,31,400.00"
+    ],
+    "promos": [],
+    "forms": [],
+    "nav": [],
+    "hero": "Stocks F&O Mutual Funds More Search Groww.... Ctrl+K Login/Sign up Gold Option Chain ₹1,25,840.00 4,062.00 (+3.34%) 1D MCX 1D 1W 1M 3M Terminal Overview News Open Interest (OI) Total Put OI Put:Call ratio Total Call OI 7,395 0.69 10,784 Performance Today’s Low 1,23,806.00 Today’s High 1,27,119.00 52",
+    "experiments": {},
+    "tools": [],
+    "final_url": "https://groww.in/commodities/mcx_gold",
+    "tool_cookies": []
+  },
+  "tools": [],
+  "experiments": {},
+  "variants": {
+    "prices": [
+      [
+        "₹1,25,840.00",
+        "₹1,01,527.00",
+        "₹1,25,870.00",
+        "₹12,694.00",
+        "₹1,26,449.00",
+        "₹1,28,563.00",
+        "₹1,31,400.00"
+      ],
+      [
+        "₹1,25,840.00",
+        "₹1,01,527.00",
+        "₹1,25,836.00",
+        "₹12,694.00",
+        "₹1,26,449.00",
+        "₹1,28,594.00",
+        "₹1,31,400.00"
+      ],
+      [
+        "₹1,25,840.00",
+        "₹1,01,527.00",
+        "₹1,25,824.00",
+        "₹12,697.00",
+        "₹1,26,392.00",
+        "₹1,28,594.00",
+        "₹1,31,400.00"
+      ]
+    ]
+  },
+  "screenshot": "data/5paisa/groww/gold-mcx/2026-11-23.png"
+}
