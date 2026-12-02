@@ -8,6 +8,10 @@ capabilities.html           Decisions we can help you make: Competitors, Custome
 try-it-yourself.html        Try it out: four decisions, each followed through six steps (set up, collect, analyse, synthesise, decide and write, act)
 how-it-works.html           Operating model (who does what), five stages and ownership FAQs
 price-check/index.html      Price check: a free calculator (should you match a rival's price cut?). Unlisted: not in the menu, linked from Substack posts. URL: /price-check
+rival-log/index.html        Rival price log: records a rival's price with configuration, fees, conditions and evidence, marks rows Not comparable until they line up, then counts Beat, Meet, Lose. Unlisted. URL: /rival-log
+pricing-page-check/index.html  Pricing page check: sixteen yes or no lines (Rule, Evidence, Judgment) with a fix-first list. Unlisted. URL: /pricing-page-check
+price-rise-check/index.html Price-rise check: break-even customer loss for a price rise, with a chart and a table. Unlisted. URL: /price-rise-check
+bundle-check/index.html     Bundle check: best separate prices, best bundle price and best mix for groups of buyers. Unlisted. URL: /bundle-check
 privacy.html                Privacy notice, linked from every footer and from the forms
 pricing.html                Pricing in US dollars: diagnostic, pilot, three monthly programmes (Essential, Standard, Embedded), and the email-gated sample pack
 our-approach.html           Three ways to get this done, why in-house is hard, experience, who it is for
@@ -23,6 +27,12 @@ assets/pricing.js           The programme selector on phones, and the sample-pac
 assets/site.js              The enquiry form
 assets/capture.js           "Email me the memo" on the try it out page
 assets/price-check.js       The price-check calculator and its optional "Send my numbers" button
+assets/tool-util.js         Small helpers shared by the four pricing tools (money format, storage, CSV download)
+assets/tools.css            Styles for the four pricing tools. Loads after site.css
+assets/rival-log.js         Rival price log. Rows are kept in localStorage on the visitor's device and nothing is sent
+assets/page-check.js        Pricing page check (sixteen lines; nothing is sent or stored)
+assets/price-rise.js        Price-rise check: break-even loss = rise / (share kept + rise); revenue break-even = rise / (1 + rise)
+assets/bundle-check.js      Bundle check: searches separate, bundle-only and mixed prices that match some group's valuation
 assets/trial.js             The guided workflow: four decisions, six steps each
 assets/models.js            The calculation engines for a rival's price move and for spend across channels (seeded Monte Carlo, 5,000 draws)
 assets/defaults.js          Example inputs for telecom, B2B software, travel and streaming: customer segments, channels, website features, example customer file profiles
@@ -77,6 +87,10 @@ Headings, buttons, navigation and labels use sentence case ("How it works", "Try
 ## Tests
 
 `node site-tests/site.test.js` runs the browser tests (Playwright). They cover navigation and the mobile menu, horizontal overflow on every page at 1440, 1024, 390 and 360px, local links and placeholders, no leftover pharma, rupee or provisional wording, each page's key content, the sample-pack gate, all 16 decision and setting combinations of Try it out through six steps, the telecom spend result, a customer file upload, and phone overflow in every step.
+
+## The four pricing tools
+
+They are unlisted: not in the menu, not linked from the main pages, and linked from Substack posts. They send nothing and have no email form. The rival log keeps rows in the browser's localStorage. The Rule lines in the page check describe the US FTC fee rule (live-event tickets and short-term lodging, in force from 12 May 2025) and the UK drip-pricing ban (from 6 April 2025). Check them against current law before you rely on them, and have the wording reviewed. The tests cover the break-even sums, the bundle examples (1,000 separate against 1,300 as a bundle for the opposite-tastes example), the flows, and overflow at 1440, 1024, 390 and 360px.
 
 ## Not tested
 

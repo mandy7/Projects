@@ -102,6 +102,70 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
     await p.context().close(); }
   { const p = await open('price-check/index.html', 390, 800); ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= 390, 'price check: no horizontal overflow on a phone'); await p.context().close(); }
 
+  // 7b. four unlisted pricing tools: rival log, page check, price-rise check, bundle check
+  const TOOLS = ['rival-log', 'pricing-page-check', 'price-rise-check', 'bundle-check'];
+  for (const t of TOOLS) {
+    const html = fs.readFileSync(ROOT + t + '/index.html', 'utf8');
+    ok(!/fonts\.googleapis|href="#"/.test(html) && !/pharma|crore|provisional/i.test(html), t + ': no outside fonts or placeholder links');
+    ok(!new RegExp(t).test(fs.readFileSync(ROOT + 'index.html', 'utf8') + fs.readFileSync(ROOT + 'pricing.html', 'utf8')), t + ': not linked from the main pages');
+    const bad = [...html.matchAll(/(?:href|src)="(\.\.\/[^"#?]+)"/g)].map(m => m[1]).filter(h => !fs.existsSync(path.resolve(ROOT + t, h)));
+    ok(!bad.length, t + ': local links resolve' + (bad.length ? ' ' + bad.join(',') : ''));
+    for (const w of [1440, 1024, 390, 360]) { const p = await open(t + '/index.html', w, 800); const r = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth })); ok(r.sw <= r.vw, t + ': no horizontal overflow at ' + w + ' (' + r.sw + ')'); await p.context().close(); }
+  }
+  { // rival log
+    const p = await open('rival-log/index.html'); const chips = async () => p.$$eval('.tl-row [data-o=chip]', a => a.map(x => x.textContent.trim()));
+    ok((await chips()).join('|') === 'Lose|Not comparable|Not comparable', 'rival log: example rows are Lose, Not comparable, Not comparable (' + (await chips()).join('|') + ')');
+    ok(/2 of 3 rows are not comparable yet/.test(await p.innerText('#rl-verdict')), 'rival log: verdict counts the rows that are not comparable');
+    ok(/Not counted yet/.test(await p.innerText('.tl-row:nth-child(2) [data-o=gap]')), 'rival log: a blocked row does not show a usable gap');
+    ok(/Enter the price most buyers would pay/.test(await p.innerText('.tl-row:nth-child(2) .tl-cav')), 'rival log: conditional price asks for the price most buyers would pay');
+    await p.fill('.tl-row:nth-child(2) [data-f=most]', '50'); ok((await chips())[1] === 'Lose', 'rival log: with the most-buyers price entered, the row is comparable (' + (await chips())[1] + ')');
+    await p.fill('#rl-tol', '6'); ok((await chips())[1] === 'Meet' && (await chips())[0] === 'Meet', 'rival log: a wider tolerance turns Lose into Meet (' + (await chips()).join('|') + ')');
+    await p.fill('.tl-row:nth-child(1) [data-f=ours]', '40'); ok((await chips())[0] === 'Beat', 'rival log: a rival priced well above ours is Beat (' + (await chips())[0] + ')');
+    await p.fill('.tl-row:nth-child(1) [data-f=ours]', '60'); ok((await chips())[0] === 'Lose', 'rival log: a rival priced well below ours is Lose');
+    ok((await p.$$eval('.tl-row a[href^="https://web.archive.org/web/*/"]', a => a.length)) === 2 && (await p.$$eval('.tl-row a[href^="https://web.archive.org/save/"]', a => a.length)) === 2, 'rival log: archive links only for rows with an address');
+    await p.fill('.tl-row:nth-child(1) [data-f=rival]', '=SUM(1+1)'); const csv = await p.evaluate(() => window.__rivalLog.csv());
+    ok(/^"Rival","Configuration"/.test(csv) && /"'=SUM\(1\+1\)"/.test(csv) && csv.split('\n').length === 4, 'rival log: CSV has a header, three rows, and defuses a leading equals sign');
+    await p.click('#rl-add'); ok((await p.$$('.tl-row')).length === 4 && (await chips())[3] === 'Enter prices', 'rival log: Add an observation gives a blank row');
+    await p.click('#rl-clear'); ok(/Add an observation to begin/.test(await p.innerText('#rl-verdict')), 'rival log: Clear all rows empties the log');
+    await p.reload(); await p.waitForTimeout(150); ok((await p.$$('.tl-row')).length === 0, 'rival log: the cleared state is remembered in this browser');
+    await p.context().close(); }
+  { // pricing page check
+    const p = await open('pricing-page-check/index.html'); const ans = (id, v) => p.evaluate(([i, x]) => document.querySelector('[data-id=' + i + '] input[value=' + x + ']').click(), [id, v]); ok((await p.$$('.tl-item')).length === 16 && /Answered 0 of 16/.test(await p.innerText('#pp-prog')), 'page check: sixteen lines, none answered');
+    const basis = await p.$$eval('.tl-basis', a => a.map(x => x.textContent.trim())); ok(basis.filter(x => x === 'Rule').length === 4 && basis.filter(x => x === 'Evidence').length === 2, 'page check: four Rule lines and two Evidence lines (' + basis.join(',') + ')');
+    await ans('total', 'n'); ok(/Fix 1 rule line first/.test(await p.innerText('#pp-verdict')), 'page check: a No on a Rule line is fixed first');
+    await ans('few', 'n'); await ans('nine', 'u');
+    const T = await p.innerText('#pp-fix'); ok(/Fix first/.test(T) && /Then improve/.test(T) && /Check, because you were not sure/.test(T), 'page check: the three lists appear');
+    ok(T.indexOf('Fix first') < T.indexOf('Then improve') && T.indexOf('Then improve') < T.indexOf('Check, because'), 'page check: rule fixes come before the rest');
+    await ans('total', 'y'); ok(!/Fix \d+ rule/.test(await p.innerText('#pp-verdict')), 'page check: changing an answer updates the result');
+    await p.fill('#pp-name', 'Plans page'); const txt2 = await p.evaluate(() => window.__pageCheck.text()); ok(/^Pricing page check: Plans page/.test(txt2) && /Answered 3 of 16/.test(txt2), 'page check: the copied list names the page and the count');
+    await p.click('#pp-reset'); ok(/Answered 0 of 16/.test(await p.innerText('#pp-prog')), 'page check: Start again clears the answers');
+    await p.context().close(); }
+  { // price-rise check
+    const p = await open('price-rise-check/index.html'); ok(/up to 14% of the customers/.test(await p.innerText('#pr-verdict')), 'price rise: a 10% rise at a 60% margin gives 14%');
+    ok(/143 of the 1,000 customers/.test(await p.innerText('#pr-detail')) && /\+\$4,400 a period \(\+7\.3%\)/.test(await p.innerText('#pr-detail')) && /9\.1%/.test(await p.innerText('#pr-detail')), 'price rise: customers, profit move and revenue test');
+    await p.fill('#pr-inc', '20'); await p.fill('#pr-m', '40'); ok(/up to 33% of the customers/.test(await p.innerText('#pr-verdict')), 'price rise: 20% at 40% gives 33%');
+    await p.fill('#pr-l', '50'); ok(/rise loses money/.test(await p.innerText('#pr-detail')), 'price rise: an estimate above break-even says the rise loses money');
+    await p.fill('#pr-s', '50'); ok(/of the 500 customers/.test(await p.innerText('#pr-detail')), 'price rise: a partial rollout applies to those customers only');
+    await p.selectOption('#pr-cur', '₹'); await p.fill('#pr-price', '1000'); ok(/₹/.test(await p.innerText('#pr-detail')), 'price rise: currency symbol changes');
+    await p.fill('#pr-m', '0'); ok(/Enter a price and a margin/.test(await p.innerText('#pr-verdict')), 'price rise: a zero margin is refused');
+    await p.fill('#pr-m', '60'); await p.fill('#pr-inc', '0'); ok(/Enter a price rise above zero/.test(await p.innerText('#pr-verdict')), 'price rise: a zero rise is refused');
+    await p.fill('#pr-inc', '10'); ok((await p.$$('#pr-chart polyline')).length === 5 && (await p.$$('#pr-chart circle')).length === 1, 'price rise: chart has five lines (four reference margins and the visitor’s) and a marker');
+    ok(/Your rise, 10%/.test(await p.innerText('#pr-tab')), 'price rise: table has a row for the visitor’s rise');
+    const m = await p.evaluate(() => ({ a: window.__priceRise.breakEven(0.1, 0.6), b: window.__priceRise.revenueBreakEven(0.25) })); ok(Math.abs(m.a - 1 / 7) < 1e-9 && Math.abs(m.b - 0.2) < 1e-9, 'price rise: break-even sums');
+    await p.context().close(); }
+  { // bundle check
+    const p = await open('bundle-check/index.html'); ok(/Sell them only as a bundle/.test(await p.innerText('#bd-verdict')) && /30% more profit/.test(await p.innerText('#bd-verdict')), 'bundle: opposite tastes favour a bundle, 30% more profit');
+    const m = await p.evaluate(() => { const s = window.__bundle.segs(), R = window.__bundle.solve(s, 0, 0); return { sep: R.sep.profit, bun: R.bundle.profit, win: R.win, c: window.__bundle.corr(s) }; });
+    ok(m.sep === 1000 && m.bun === 1300 && m.win === 'bundle' && m.c === -1, 'bundle: separate 1,000, bundle 1,300, correlation -1 (' + JSON.stringify(m) + ')');
+    ok(/correlation -1\.00/.test(await p.innerText('#bd-detail')) && (await p.$$('.tl-card')).length === 3 && (await p.$$('.tl-card.win')).length === 1, 'bundle: three cards, one best, correlation shown');
+    await p.click('[data-pre=same]'); ok(/sell them apart/i.test(await p.innerText('#bd-verdict')), 'bundle: valuations that move together do not favour a bundle');
+    await p.click('[data-pre=cost]'); ok(/sell them apart/i.test(await p.innerText('#bd-verdict')) && /less for a product than it costs to serve/.test(await p.innerText('#bd-detail')), 'bundle: an add-on that costs more than it is worth says so');
+    await p.click('[data-pre=opp]'); await p.fill('#bd-rv', '15'); ok(/below the rival/.test(await p.innerText('#bd-detail')), 'bundle: compares with a rival bundle price');
+    await p.fill('#bd-na', 'Sports'); ok(/Would pay for Sports/.test(await p.innerText('#bd-rows')), 'bundle: product names flow into the group labels');
+    for (let i = 0; i < 6; i++) { if (!(await p.isDisabled('#bd-add'))) await p.click('#bd-add'); } ok((await p.$$('.tl-seg')).length === 6 && await p.isDisabled('#bd-add'), 'bundle: at most six groups');
+    await p.fill('.tl-seg:nth-child(1) [data-f=n]', '0'); await p.fill('.tl-seg:nth-child(2) [data-f=n]', '0'); for (let i = 3; i <= 6; i++) await p.fill('.tl-seg:nth-child(' + i + ') [data-f=n]', '0'); ok(/Add a group with at least one customer/.test(await p.innerText('#bd-verdict')), 'bundle: no customers gives a prompt, not an error');
+    await p.context().close(); }
+
   // 8. our approach and contact
   { const p = await open('our-approach.html'); const T = await txt(p);
     const hs = await p.$$eval('main h2', a => a.map(x => x.textContent.trim()));

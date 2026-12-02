@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price-rise check | Second Analyst</title>
+<meta name="description" content="How many customers can you lose before a price rise stops paying? Put in your price, margin and the increase. It runs in your browser.">
+<meta name="theme-color" content="#172B3A">
+<meta property="og:title" content="Price-rise check | Second Analyst">
+<meta property="og:description" content="How many customers can you lose before a price rise stops paying? Put in your price, margin and the increase. It runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23172B3A'/%3E%3Ccircle cx='16' cy='17' r='5' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/tools.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="hd"><div class="w">
+  <a class="brand" href="../index.html" aria-label="Second Analyst, home"><i></i><span data-brand="name">Second Analyst</span></a>
+  <nav class="nav" aria-label="Main"><a href="../capabilities.html">Capabilities</a><a href="../try-it-yourself.html">Try it out</a><a href="../how-it-works.html">How it works</a><a href="../pricing.html">Pricing</a><a href="../our-approach.html">Our approach</a><a class="btn am s" href="../contact.html">Book a diagnostic</a></nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Open menu"><i></i><i></i><i></i></button>
+</div></header>
+<div class="mpanel" id="mpanel" hidden><a class="l" href="../capabilities.html">Capabilities</a><a class="l" href="../try-it-yourself.html">Try it out</a><a class="l" href="../how-it-works.html">How it works</a><a class="l" href="../pricing.html">Pricing</a><a class="l" href="../our-approach.html">Our approach</a><a class="btn am" href="../contact.html">Book a diagnostic</a></div><div class="scrim" id="scrim" hidden></div>
+<main id="main">
+<div class="bg-b"><div class="w"><div class="ph1"><h1>Price-rise check</h1>
+<p class="lede">You are thinking of raising a price. Put in the price, the size of the rise and what you keep from each sale. The page shows how many customers you can lose before profit falls, and what happens at your own estimate of the loss. It runs in your browser and nothing is sent.</p></div></div></div>
+<section class="sec bg-w pc"><div class="w">
+<h2 class="pch">Your numbers</h2>
+<div class="pcg">
+<label class="pcf" for="pr-cur">Currency symbol<select id="pr-cur" class="inp"><option>$</option><option>&#8377;</option><option>&pound;</option><option>&euro;</option></select></label>
+<label class="pcf" for="pr-price">Current price per customer, per period<input id="pr-price" class="inp" type="number" inputmode="decimal" min="0" step="any" value="100"></label>
+<label class="pcf" for="pr-inc">Price rise (%)<input id="pr-inc" class="inp" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="10"></label>
+<label class="pcf" for="pr-m">What you keep from each sale (% of price)<input id="pr-m" class="inp" type="number" inputmode="decimal" min="1" max="100" step="1" value="60"></label>
+<label class="pcf" for="pr-n">Customers today<input id="pr-n" class="inp" type="number" inputmode="numeric" min="0" step="1" value="1000"></label>
+<label class="pcf" for="pr-s">Share who get the rise (%)<input id="pr-s" class="inp" type="number" inputmode="decimal" min="0" max="100" step="1" value="100"></label>
+<label class="pcf pcs" for="pr-l">Your estimate: customers lost among those who get it<input id="pr-l" type="range" min="0" max="60" step="1" value="8"><span id="pr-lout" class="pcn"></span></label>
+</div>
+<p class="pcn">&ldquo;What you keep&rdquo; is the price minus the cost of serving that customer, as a share of the price. Use contribution margin, not company profit.</p>
+</div></section>
+<section class="sec bg-b pc"><div class="w">
+<h2 class="pch">What it says</h2>
+<div class="pcread" aria-live="polite"><p class="pcbig" id="pr-verdict"></p><p id="pr-detail"></p></div>
+<div class="tl-chart" style="margin-top:18px"><svg id="pr-chart" role="img" aria-labelledby="pr-ct" viewBox="0 0 520 344" preserveAspectRatio="xMidYMid meet"></svg></div>
+<p class="pcn" id="pr-cap"></p>
+</div></section>
+<section class="sec bg-w pc"><div class="w">
+<h2 class="pch">The same sum across other cases</h2>
+<p class="pcn">Largest share of customers you can lose before profit falls, by size of rise and by what you keep from each sale.</p>
+<div class="tl-scroll"><table class="tl-t" id="pr-tab"></table></div>
+</div></section>
+<section class="sec bg-b pc"><div class="w">
+<div class="pctwo">
+<div class="acc2"><details data-do><summary><span>How it works</span></summary><div class="bd"><ul class="pcl">
+<li>Profit before is the customers times what you keep from each. After the rise, each remaining customer pays more and you keep more from each.</li>
+<li>The break-even loss is the rise divided by (what you keep plus the rise), both as shares of today&rsquo;s price. At a 10% rise and a 60% margin, that is 10 divided by 70, about 14%.</li>
+<li>The revenue test is stricter. Revenue stays level only if you lose less than the rise divided by (1 plus the rise). Revenue can fall while profit rises, so judge a rise on profit.</li>
+<li>If only some customers get the rise, the same break-even applies to those customers. The others are unchanged.</li></ul></div></details></div>
+<div class="acc2"><details data-do><summary><span>What it leaves out</span></summary><div class="bd"><ul class="pcl">
+<li>It looks at one period. It ignores what a lost customer would have paid in later periods, and it ignores the customers who would have stayed anyway.</li>
+<li>It assumes the cost of serving a customer does not change.</li>
+<li>It does not estimate how many customers you will lose. That needs interviews, past rises or a test. The slider is your estimate.</li>
+<li>It ignores referrals, reviews and brand effects, and it ignores what rivals do next.</li></ul></div></details></div>
+</div></div></section>
+<section class="sec bg-b pc"><div class="w">
+<div class="pccta"><h2>Planning a price move?</h2>
+<p>The sum above is the easy part. The hard part is the estimate of who leaves and what the rise says about your value. I can help you gather that evidence and set out the options in a short decision note.</p>
+<p><a class="btn am" href="../contact.html">Book a diagnostic</a></p>
+<p class="pcn">Second Analyst offers managed competitive intelligence for small and mid-size firms. <a href="../index.html" style="text-decoration:underline">See the service</a>. <a href="../privacy.html" style="text-decoration:underline">Privacy notice</a>.</p></div>
+</div></section>
+</main>
+<a class="totop" href="#top">Back to top</a><footer class="foot"><div class="w"><p class="desc"><span data-brand="name">Second Analyst</span> is a managed intelligence service built around configured, AI-assisted workflows.</p><div class="row"><span><span data-brand="name">Second Analyst</span></span><nav aria-label="Footer"><a href="../capabilities.html">Capabilities</a><a href="../try-it-yourself.html">Try it out</a><a href="../how-it-works.html">How it works</a><a href="../pricing.html">Pricing</a><a href="../our-approach.html">Our approach</a><a href="../contact.html">Book a diagnostic</a><a href="../privacy.html">Privacy</a></nav></div></div></footer>
+<script src="../assets/brand.js"></script><script src="../assets/config.js"></script><script src="../assets/tool-util.js"></script><script src="../assets/price-rise.js"></script><script src="../assets/ui.js"></script><script src="../assets/nav.js"></script>
+</body>
+</html>
