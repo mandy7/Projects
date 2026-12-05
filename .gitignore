@@ -41,3 +41,4 @@ nosetests.xml
 .DS_Store
 # Client-specific drafts stay local
 prospecting/grit-city/
+prospecting/Second_Analyst_Master_Workbook.xlsx
