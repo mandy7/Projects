@@ -8,7 +8,7 @@ capabilities.html           Decisions we can help you make: Competitors, Custome
 try-it-yourself.html        Try it out: four decisions, each followed through six steps (set up, collect, analyse, synthesise, decide and write, act)
 how-it-works.html           Operating model (who does what), five stages and ownership FAQs
 price-check/index.html      Price check: a free calculator (should you match a rival's price cut?). Unlisted: not in the menu, linked from Substack posts. URL: /price-check
-rival-log/index.html        Rival price log: records a rival's price with configuration, fees, conditions and evidence, marks rows Not comparable until they line up, then counts Beat, Meet, Lose. Unlisted. URL: /rival-log
+rival-log/index.html        Rival price log: records a rival's price with configuration, fees, conditions and evidence, marks rows Not comparable until they line up, then counts Beat, Meet, Lose. A previous-price field shows the change since the last capture, and seven questions (with an adjustable size threshold, default 5%) mark each change Material, Watch, Ignore or Find out first. Unlisted. URL: /rival-log
 pricing-page-check/index.html  Pricing page check: sixteen yes or no lines (Rule, Evidence, Judgment) with a fix-first list. Unlisted. URL: /pricing-page-check
 price-rise-check/index.html Price-rise check: break-even customer loss for a price rise, with a chart and a table. Unlisted. URL: /price-rise-check
 bundle-check/index.html     Bundle check: best separate prices, best bundle price and best mix for groups of buyers. Unlisted. URL: /bundle-check

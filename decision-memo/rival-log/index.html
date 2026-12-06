@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rival price log | Second Analyst</title>
-<meta name="description" content="Record what a rival charges so it can be compared with your price: configuration, fees, conditions and evidence. It runs in your browser.">
+<meta name="description" content="Record what a rival charges, compare it with your price like for like, then check whether the change deserves management attention. It runs in your browser.">
 <meta name="theme-color" content="#172B3A">
 <meta property="og:title" content="Rival price log | Second Analyst">
-<meta property="og:description" content="Record what a rival charges so it can be compared with your price: configuration, fees, conditions and evidence. It runs in your browser.">
+<meta property="og:description" content="Record what a rival charges, compare it with your price like for like, then check whether the change deserves management attention. It runs in your browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23172B3A'/%3E%3Ccircle cx='16' cy='17' r='5' fill='%23E8A33D'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/tools.css">
@@ -22,11 +22,12 @@
 <div class="mpanel" id="mpanel" hidden><a class="l" href="../capabilities.html">Capabilities</a><a class="l" href="../try-it-yourself.html">Try it out</a><a class="l" href="../how-it-works.html">How it works</a><a class="l" href="../pricing.html">Pricing</a><a class="l" href="../our-approach.html">Our approach</a><a class="btn am" href="../contact.html">Book a diagnostic</a></div><div class="scrim" id="scrim" hidden></div>
 <main id="main">
 <div class="bg-b"><div class="w"><div class="ph1"><h1>Rival price log</h1>
-<p class="lede">Write down what a rival charges in a form you can compare with your own price. The log checks the configuration, the fees, any condition on the price and your evidence, and it marks a row Not comparable until they line up. It runs in your browser. Your notes stay on this device and nothing is sent.</p></div></div></div>
+<p class="lede">Write down what a rival charges in a form you can compare with your own price. The log checks the configuration, the fees, any condition on the price and your evidence, and it marks a row Not comparable until they line up. Then seven questions tell you whether the change matters or can be ignored. It runs in your browser. Your notes stay on this device and nothing is sent.</p></div></div></div>
 <section class="sec bg-w pc"><div class="w">
 <h2 class="pch">Your observations</h2>
 <div class="pcg">
 <label class="pcf" for="rl-tol">Count as Meet when within (% of our price)<input id="rl-tol" class="inp" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="2"></label>
+<label class="pcf" for="rl-mt">Treat a rival's price move as large when it is more than (%)<input id="rl-mt" class="inp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"></label>
 </div>
 <p class="pcn" id="rl-ex" hidden>The rows below are invented examples. Edit them or clear them.</p>
 <div id="rl-rows"></div>
@@ -43,11 +44,14 @@
 <li><b>Includes fees and taxes</b> means the number is what a buyer pays at the end, not the number on the first screen.</li>
 <li><b>Condition</b> is anything a buyer must have or do to get the price: a particular card, a membership, an app, a code. If there is one, enter the price most buyers would pay instead.</li>
 <li><b>Beat, Meet, Lose</b> compares the comparable rival price with your price. Beat means you are cheaper by more than the tolerance. Lose means the rival is cheaper by more than the tolerance.</li>
-<li><b>Not comparable</b> means the row has a blocker. Read the red line under it and fix that before counting the row.</li></ul></div></details></div>
+<li><b>Not comparable</b> means the row has a blocker. Read the red line under it and fix that before counting the row.</li>
+<li><b>Does it matter?</b> Seven questions decide whether a change deserves attention. It is <b>Material</b> when your customers look at that rival, the change is on a plan you compete on, and either what you get changed, a new entry plan appeared, or at least two other signals are present: a large price move, a change in terms or eligibility, a change that looks permanent. <b>Watch</b> means one signal. <b>Ignore</b> means little customer overlap, a plan you do not compete on, or no signal. <b>Find out first</b> means an answer is missing.</li>
+<li>A headline price cut can matter less than a change in what comes with the price, a new entry plan aimed at your buyers, or a discount only new customers can get. The questions are there so you look at those first.</li></ul></div></details></div>
 <div class="acc2"><details data-do><summary><span>What it leaves out</span></summary><div class="bd"><ul class="pcl">
 <li>It does not visit any page. You type in what you saw, so it is only as good as your reading.</li>
 <li>It cannot tell whether a price is personalised or regional. If that matters, look again from another place or device.</li>
 <li>Beat, Meet and Lose looks at one price point. It says nothing about margin, volume or how the price is presented.</li>
+<li>The materiality questions are your judgment. The verdict is a prompt for a decision, not a prediction of what customers will do. The size of the move comes from the previous price you enter. Without one, you answer that question yourself.</li>
 <li>The archive links open the Internet Archive. Its captures are partial, and pages that load prices with scripts may not be saved. Use Save only on public pages.</li>
 <li>Rows are kept in this browser only. Clearing site data or switching device loses them, so download the CSV.</li></ul></div></details></div>
 </div></div></section>

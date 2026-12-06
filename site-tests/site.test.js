@@ -129,6 +129,27 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
     await p.click('#rl-clear'); ok(/Add an observation to begin/.test(await p.innerText('#rl-verdict')), 'rival log: Clear all rows empties the log');
     await p.reload(); await p.waitForTimeout(150); ok((await p.$$('.tl-row')).length === 0, 'rival log: the cleared state is remembered in this browser');
     await p.context().close(); }
+  { // rival log: materiality checklist
+    const p = await open('rival-log/index.html'); const row = n => '.tl-row:nth-child(' + n + ')';
+    const mats = async () => p.$$eval('.tl-row [data-o=mat]', a => a.map(x => x.textContent.trim()));
+    const setm = async (n, k, v) => { await p.evaluate(() => document.querySelectorAll('.tl-mat').forEach(d => d.open = true)); await p.selectOption(row(n) + ' [data-m=' + k + ']', v); };
+    ok((await mats()).join('|') === 'Material|Watch|Ignore', 'materiality: examples read Material, Watch, Ignore (' + (await mats()).join('|') + ')');
+    ok((await p.$$eval('.tl-row [data-o=chg]', a => a.map(x => x.textContent.trim()))).join('|') === '10.9% lower|No change|No change', 'materiality: change since the previous price is shown');
+    ok(/Materiality: 1 to bring to the decision \(Rival A\), 1 to watch \(Rival B\), 1 to ignore/.test(await p.innerText('#rl-detail')), 'materiality: the summary names what to bring, watch and ignore');
+    await p.fill('#rl-mt', '15'); ok((await mats())[0] === 'Watch', 'materiality: a higher threshold turns Rival A into Watch (' + (await mats())[0] + ')');
+    await p.fill('#rl-mt', '5'); ok((await mats())[0] === 'Material', 'materiality: resetting the threshold restores Material');
+    await setm(1, 'over', 'u'); ok((await mats())[0] === 'Find out first', 'materiality: Not sure on customer overlap gives Find out first');
+    await setm(1, 'over', 'y');
+    await setm(3, 'over', 'y'); await setm(3, 'plan', 'y'); await setm(3, 'entry', 'y'); ok((await mats())[2] === 'Material', 'materiality: a new entry plan is Material on its own (' + (await mats())[2] + ')');
+    await setm(3, 'entry', 'n'); ok((await mats())[2] === 'Ignore', 'materiality: with no signal the row is Ignore (' + (await mats())[2] + ')');
+    await setm(2, 'conf', 'y'); ok((await mats())[1] === 'Material' && /barely moved/.test(await p.innerText(row(2) + ' [data-o=matwhy]')), 'materiality: a change in what you get is Material and says the headline barely moved');
+    await setm(1, 'size', 'n'); await setm(1, 'perm', 'n'); ok((await mats())[0] === 'Ignore', 'materiality: an explicit No on size overrides the automatic answer (' + (await mats())[0] + ')');
+    const csv = await p.evaluate(() => window.__rivalLog.csv()); ok(/"Previous price"/.test(csv) && /"Change vs previous"/.test(csv) && /"Materiality"/.test(csv) && /"Materiality reasons"/.test(csv), 'materiality: CSV carries the previous price, change and materiality columns');
+    await p.evaluate(() => { localStorage.setItem('sa-rival-log-v1', JSON.stringify({ tol: 2, ex: false, rows: [{ rival: 'Old', config: 'X', seen: '2026-01-01', url: '', shown: 10, cond: 'none', most: '', ours: 10, msg: '', cfg: true, tot: true, trm: true, evi: true }] })); });
+    await p.reload(); await p.waitForTimeout(150); ok((await mats()).join('|') === 'Not assessed', 'materiality: a row saved before this feature loads as Not assessed (' + (await mats()).join('|') + ')');
+    await p.setViewportSize({ width: 390, height: 800 }); await p.click('#rl-add'); await p.evaluate(() => document.querySelectorAll('.tl-mat').forEach(d => d.open = true));
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'materiality: no horizontal overflow at 390 with the questions open');
+    await p.context().close(); }
   { // pricing page check
     const p = await open('pricing-page-check/index.html'); const ans = (id, v) => p.evaluate(([i, x]) => document.querySelector('[data-id=' + i + '] input[value=' + x + ']').click(), [id, v]); ok((await p.$$('.tl-item')).length === 16 && /Answered 0 of 16/.test(await p.innerText('#pp-prog')), 'page check: sixteen lines, none answered');
     const basis = await p.$$eval('.tl-basis', a => a.map(x => x.textContent.trim())); ok(basis.filter(x => x === 'Rule').length === 4 && basis.filter(x => x === 'Evidence').length === 2, 'page check: four Rule lines and two Evidence lines (' + basis.join(',') + ')');
